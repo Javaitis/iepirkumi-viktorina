@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publiskie iepirkumi IT izstrādātājiem</title>
+<meta name="claude:search" content="Interaktīva viktorīna latviešu valodā par to, kā IT uzņēmums var piedalīties Latvijas publiskajos iepirkumos. Desmit jautājumi ar četriem atbilžu variantiem, tūlītēju zaļu vai sarkanu atgriezenisko saiti, īsu skaidrojumu un atsauci uz Publisko iepirkumu likumu. Progresa josla, rezultāts beigās un poga mēģināt vēlreiz; mācību tests jeb quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#10201c,#e8f0ec);--mute:light-dark(#4d5e59,#a6b5af);--deep:#00463c;--lime:#e6f5c8;--line:light-dark(#d5ddda,#2a3a35);--card:light-dark(#f4f7f6,#15211d);--ok:light-dark(#1d7a46,#6fd39a);--okbg:light-dark(#e6f5c8,#173525);--bad:light-dark(#c8371f,#ff8a76);--badbg:light-dark(#ffe4de,#3d1d17);--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding-block:clamp(24px,5vw,44px) 22px}
+header h1{font-size:clamp(28px,6vw,42px);font-weight:700;letter-spacing:-.01em}
+header p{margin:10px 0 0;color:#cfe3da;max-width:52ch}
+.prog{margin-top:22px}
+.prog-row{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;color:var(--lime)}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .3s ease}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Publiskie iepirkumi IT izstrādātājiem</h1>
+    <p>10 jautājumi, aptuveni 10–15 minūtes. Uzzini, kā IT uzņēmums var piedalīties valsts un pašvaldību iepirkumos.</p>
+    <div class="prog" aria-live="polite">
+      <div class="prog-row"><span id="pLabel">Jautājums 1 no 10</span><span id="pScore">Pareizi: 0</span></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" id="pBar"><i id="pFill"></i></div>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding-block:28px 40px}
+.topic{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 8px}
+#qText{font-size:clamp(21px,4.4vw,27px);font-weight:700;margin-bottom:20px}
+.opts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:14px 16px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;font-size:17px;line-height:1.35;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--deep)}
+:root[data-theme=dark] .opt:hover:not(:disabled){border-color:#7fbfa9}
+.opt b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bg);border:2px solid var(--line);font-size:15px}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.bad b{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.6}
+.fb{margin-top:20px;border-radius:14px;padding:18px 18px 16px;border:2px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb h2{font-size:22px;margin-bottom:8px}
+.fb.ok h2{color:var(--ok)}.fb.bad h2{color:var(--bad)}
+.fb p{margin:0 0 10px}
+.src{font-size:14px;color:var(--mute);margin:0}
+.src a{color:var(--ink);text-underline-offset:2px}
+.next{display:block;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:14px;background:var(--deep);color:#fff;font-weight:600;font-size:17px}
+:root[data-theme=dark] .next{background:#1f7a63}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .next{background:#1f7a63}}
+.hidden{display:none}
+</style>
+<main class="wrap">
+  <section id="quiz">
+    <p class="topic" id="qTopic"></p>
+    <h2 id="qText"></h2>
+    <ul class="opts" id="opts"></ul>
+    <div id="fb" class="fb hidden" aria-live="polite">
+      <h2 id="fbHead"></h2>
+      <p id="fbText"></p>
+      <p class="src" id="fbSrc"></p>
+    </div>
+    <button class="next hidden" id="next" type="button">Nākamais jautājums</button>
+  </section>
+
+  <style>
+  .res{text-align:center;padding-top:8px}
+  .res .big{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(72px,18vw,112px);line-height:1;color:var(--deep);margin:6px 0 8px}
+  :root[data-theme=dark] .res .big{color:#8fd8bd}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .res .big{color:#8fd8bd}}
+  .res .msg{font-size:18px;margin:0 auto 22px;max-width:44ch}
+  .rev{list-style:none;padding:0;margin:0 0 8px;text-align:left;display:grid;gap:8px}
+  .rev li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--card);border-left:5px solid var(--line)}
+  .rev li.ok{border-left-color:var(--ok)}.rev li.bad{border-left-color:var(--bad)}
+  .rev .m{flex:none;font-weight:700;width:1.2em}
+  .rev li.ok .m{color:var(--ok)}.rev li.bad .m{color:var(--bad)}
+  </style>
+  <section id="result" class="res hidden" aria-live="polite">
+    <p class="topic">Tavs rezultāts</p>
+    <div class="big" id="rScore"></div>
+    <p class="msg" id="rMsg"></p>
+    <ul class="rev" id="rList"></ul>
+    <button class="next" id="again" type="button">Mēģināt vēlreiz</button>
+  </section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:20px 32px;font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px}
+</style>
+<footer>
+  <div class="wrap">
+    <p>Mācību materiāls, nevis juridiska konsultācija. Atsauces attiecas uz Publisko iepirkumu likuma redakciju, kas spēkā no 2026. gada 9. jūnija līdz 31. decembrim; no 2027. un 2028. gada stājas spēkā likuma reformas nākamie posmi.</p>
+    <p>Likuma teksts: <a href="https://likumi.lv/ta/id/287760-publisko-iepirkumu-likums">likumi.lv</a> · Iepirkumi: <a href="https://www.eis.gov.lv">eis.gov.lv</a> · Uzraudzība: <a href="https://www.iub.gov.lv">iub.gov.lv</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const PIL='https://likumi.lv/ta/id/287760-publisko-iepirkumu-likums';
+const Q=[
+{topic:'Pasūtītājs un piegādātājs',
+ t:'Pašvaldības aģentūra pērk jaunu tīmekļvietni, un jūsu SIA iesniedz piedāvājumu. Kā iepirkumā sauc katru pusi?',
+ o:['Aģentūra ir piegādātājs, jūsu SIA ir pasūtītājs','Aģentūra ir pasūtītājs, jūsu SIA ir piegādātājs','Abas puses sauc par pretendentiem','Pasūtītājs ir Iepirkumu uzraudzības birojs, jūsu SIA ir apakšuzņēmējs'],
+ c:1,
+ e:'Pasūtītājs ir valsts vai pašvaldības iestāde (vai cita likumā minēta organizācija), kas pērk un maksā par līgumu. Piegādātājs ir uzņēmums, cilvēks vai to grupa, kas piedāvā veikt darbus, piegādāt preces vai sniegt pakalpojumus. Kad piegādātājs iesniedz piedāvājumu, to sauc par pretendentu.',
+ s:[['PIL 1. panta 19. punkts (pasūtītājs) un 22. punkts (piegādātājs)',PIL]]},
+{topic:'Elektronisko iepirkumu sistēma (EIS)',
+ t:'Kur IT uzņēmums Latvijā parasti atrod iepirkuma dokumentus un iesniedz piedāvājumu?',
+ o:['Uzņēmumu reģistra tīmekļvietnē','Sūta pa e-pastu pasūtītāja grāmatvedībai','Elektronisko iepirkumu sistēmā eis.gov.lv, e-konkursu sadaļā','Tikai Eiropas Savienības portālā TED'],
+ c:2,
+ e:'EIS ir valsts informācijas sistēma eis.gov.lv, ko pārzina Iepirkumu uzraudzības birojs (IUB). Tās e-konkursu sadaļā pasūtītāji publicē dokumentus, bet piegādātāji uzdod jautājumus un iesniedz piedāvājumus, tāpēc uzņēmumam vispirms jāreģistrējas EIS. Likums nosaka, ka piedāvājumus iesniedz elektroniski, izņemot retus gadījumus.',
+ s:[['PIL 39. pants',PIL],['MK noteikumi Nr. 816 „Publisko elektronisko iepirkumu noteikumi”','https://likumi.lv/ta/id/338352']]},
+{topic:'CPV kodi IT jomā',
+ t:'Ministrija pasūta programmatūras izstrādi pēc saviem ieskatiem. Kurš CPV kods (ES kopīgā iepirkumu klasifikācija) tam visticamāk atbilst?',
+ o:['72200000 – programmatūras izstrādes un konsultāciju pakalpojumi','30200000 – datoru iekārtas un piederumi','45000000 – celtniecības darbi','71320000 – inženiertehniskās projektēšanas pakalpojumi'],
+ c:0,
+ e:'CPV ir ES vienota kodu sistēma, ar ko apraksta, ko pasūtītājs pērk. Pēc koda var ātri atlasīt sev piemērotus iepirkumus, piemēram, ES portālā TED. IT jomā biežāk sastopami 72000000 (IT pakalpojumi, programmatūras izstrāde, atbalsts), tā apakšgrupa 72200000 un 48000000 (programmatūras pakotnes un informācijas sistēmas).',
+ s:[['PIL 1. panta 10. punkts (iepirkuma nomenklatūra jeb CPV)',PIL],['TED palīdzība: meklēšana pēc CPV','https://ted.europa.eu/en/help/search-browse']]},
+{topic:'Iepirkumu procedūru veidi',
+ t:'Kas raksturo atklātu konkursu?',
+ o:['Pasūtītājs pats izvēlas trīs uzņēmumus un uzaicina tikai tos','Piedāvājumu drīkst iesniegt tikai iepriekš atlasīti kandidāti','Līgumu noslēdz bez jebkādas publikācijas','Piedāvājumu drīkst iesniegt jebkurš ieinteresētais piegādātājs'],
+ c:3,
+ e:'Atklātā konkursā piedāvājumu var iesniegt ikviens ieinteresētais piegādātājs. Likumā ir arī slēgts konkurss (vispirms atlasa kandidātus), konkursa procedūra ar sarunām, konkursa dialogs, inovācijas partnerība un sarunu procedūra. Mazākiem līgumiem pasūtītājs rīko vienkāršāku iepirkumu, ko ikdienā sauc par „mazo iepirkumu”.',
+ s:[['PIL 1. panta 3. punkts',PIL],['8. pants',PIL],['9. pants',PIL]]},
+{topic:'Līgumcenu sliekšņi',
+ t:'Pašvaldība plāno IT atbalsta pakalpojumu līgumu par 30 000 EUR bez PVN. Kāda kārtība tam piemērojama 2026.–2027. gadā?',
+ o:['Atklāts konkurss ar obligātu publikāciju ES Oficiālajā Vēstnesī','Vienkāršotā kārtība jeb „mazais iepirkums”','Likums nav jāpiemēro vispār','Tikai sarunu procedūra bez publikācijas'],
+ c:1,
+ e:'Preču un pakalpojumu līgumiem no 10 000 līdz 42 000 EUR (bez PVN) piemēro vienkāršoto kārtību; no 42 000 EUR – pilnās likuma procedūras. Savukārt 140 000 EUR ir ES līmeņa robežvērtība piegādes un pakalpojumu līgumiem, kas noteikta no 2026. gada 1. janvāra. No 2028. gada robežvērtības mainīsies saskaņā ar likuma reformu.',
+ s:[['PIL 8. pants',PIL],['9. pants',PIL],['MK noteikumi Nr. 105 „Noteikumi par publisko iepirkumu līgumcenu robežvērtībām”',null]]},
+{topic:'Jautājumi pasūtītājam',
+ t:'Atklātā konkursa nolikumā kāda prasība nav skaidra. Ko darīt?',
+ o:['Laikus uzdot jautājumu pasūtītājam EIS – atbildi sniedz 5 darbdienu laikā, bet ne vēlāk kā 6 dienas pirms piedāvājumu termiņa beigām','Piezvanīt iepirkuma komisijas loceklim un vienoties mutiski','Pagaidīt līdz piedāvājumu atvēršanai un tad pajautāt','Rakstīt IUB, jo nolikumus skaidro tikai birojs'],
+ c:0,
+ e:'Piegādātājs var rakstiski pieprasīt papildu informāciju par iepirkuma dokumentiem. Ja jautājums uzdots laikus, pasūtītājs atbild piecu darbdienu laikā, bet ne vēlāk kā sešas dienas pirms piedāvājumu termiņa beigām, un jautājumu ar atbildi publicē EIS, lai tie ir pieejami visiem. Mazajā iepirkumā termiņi ir īsāki: trīs darbdienas, bet ne vēlāk kā četras dienas pirms termiņa beigām.',
+ s:[['PIL 36. panta otrā daļa',PIL],['9. panta sestā daļa',PIL],['IUB vadlīnijas atklāta konkursa nolikuma sagatavošanai','https://www.iub.gov.lv/lv/media/3251/download']]},
+{topic:'Kvalifikācijas prasības un ESPD',
+ t:'Ko pretendents apliecina ar Eiropas vienoto iepirkuma procedūras dokumentu (ESPD)?',
+ o:['Ka uzņēmums jau ir uzvarējis iepirkumā','Ka uzņēmumam ir ES licence darbam IT nozarē','Paša apliecinājumu standarta formā, ka tas atbilst kvalifikācijas prasībām un to neskar izslēgšanas iemesli','Tā ir tehniskā specifikācija, ko sagatavo pasūtītājs'],
+ c:2,
+ e:'Kvalifikācijas prasības ir minimālie nosacījumi pretendentam, piemēram, pieredze līdzīgos projektos, apgrozījums vai speciālistu sertifikāti. ESPD ir standartizēta pašdeklarācija, ko pasūtītājs pieņem kā sākotnējo pierādījumu, ka pretendents atbilst prasībām. Pašus apliecinošos dokumentus (izziņas, atsauksmes) parasti prasa tikai no pretendenta, kuram plānots piešķirt līgumu, – tos pārbauda pirms lēmuma pieņemšanas.',
+ s:[['PIL 44.–46. pants (kvalifikācija)',PIL],['49. pants (ESPD)',PIL],['Eiropas Komisija: ESPD un eCertis','https://single-market-economy.ec.europa.eu/single-market/public-procurement/digital-procurement/european-single-procurement-document-and-ecertis_en']]},
+{topic:'Piedāvājuma izvēles kritērijs',
+ t:'Pēc kāda principa pasūtītājs izvēlas uzvarētāju?',
+ o:['Vienmēr uzvar lētākais piedāvājums','Uzvarētāju nosaka izlozē','Uzvar uzņēmums ar ilgāko darbības vēsturi','Uzvar saimnieciski visizdevīgākais piedāvājums – pēc nolikumā noteiktajiem kritērijiem'],
+ c:3,
+ e:'Līgumu piešķir saimnieciski visizdevīgākajam piedāvājumam. To nosaka pēc cenas, pēc izmaksām (piemēram, visa aprites cikla izmaksām) vai pēc cenas vai izmaksām kopā ar kvalitātes kritērijiem – IT projektos tā var būt risinājuma kvalitāte vai komandas pieredze, ja tā ietekmē izpildi. Kritērijus un punktu sadalījumu izlasiet nolikumā vēl pirms piedāvājuma rakstīšanas.',
+ s:[['PIL 51. pants',PIL]]},
+{topic:'Izslēgšanas iemesli',
+ t:'Uzņēmumam ir nesamaksāts nodokļu parāds. Ko tas nozīmē iepirkumā?',
+ o:['Neko – nodokļi ar iepirkumiem nav saistīti','Tas ir izslēgšanas iemesls: ja parādu nenokārto, pretendentu izslēdz no dalības','Parādu automātiski atskaita no līgumcenas','Tas tikai samazina vērtēšanā iegūtos punktus'],
+ c:1,
+ e:'Nodokļu parādi ir viens no izslēgšanas iemesliem – līdzās, piemēram, sodāmībai par noteiktiem noziegumiem un konkurences pārkāpumiem. Pasūtītājs to pārbauda valsts datubāzēs ar EIS e-izziņu palīdzību. No 2027. gada 1. janvāra stājas spēkā jauna 42. un 43. panta redakcija: pasūtītājs dod vismaz piecas darbdienas, lai pretendents nokārto saistības un iesniedz pierādījumus, un pretendentu neizslēdz, ja tam ir VID „A” klases nodokļu maksātāju reitings.',
+ s:[['PIL 42. pants; 43. pants (redakcija no 01.01.2027.)',PIL]]},
+{topic:'Sūdzība IUB',
+ t:'Jūs uzskatāt, ka lēmums par uzvarētāju iepirkumā virs 42 000 EUR ir nelikumīgs. Cik ilgā laikā var iesniegt sūdzību IUB, ja paziņojumu saņēmāt elektroniski?',
+ o:['3 mēnešu laikā','Jebkurā brīdī līdz līguma beigām','10 dienu laikā pēc paziņojuma nosūtīšanas','24 stundu laikā'],
+ c:2,
+ e:'Sūdzību IUB var iesniegt tas, kurš ir vai bija ieinteresēts iegūt līgumu un uzskata, ka viņa tiesības ir aizskartas. Termiņš ir 10 dienas pēc paziņojuma nosūtīšanas elektroniski (15 dienas, ja pa pastu), un sūdzībai par rezultātu parasti jāiemaksā depozīts. Mazajos iepirkumos lēmumu pārsūdz administratīvajā tiesā, nevis IUB.',
+ s:[['PIL 68. panta otrā daļa',PIL],['70. pants',PIL],['9. pants',PIL]]}
+];
+
+const N=Q.length,L=['A','B','C','D'];
+const $=id=>document.getElementById(id);
+let st={i:0,a:[]};
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function score(){return st.a.reduce((n,v,k)=>n+(v===Q[k].c?1:0),0)}
+
+function prog(){
+  const done=st.a.length,fin=st.i>=N;
+  $('pLabel').textContent=fin?'Viktorīna pabeigta':'Jautājums '+(st.i+1)+' no '+N;
+  $('pScore').textContent='Pareizi: '+score();
+  $('pFill').style.width=(done/N*100)+'%';
+  $('pBar').setAttribute('aria-valuenow',done);
+}
+
+function show(){
+  prog();
+  if(st.i>=N){return result()}
+  $('quiz').classList.remove('hidden');$('result').classList.add('hidden');
+  const q=Q[st.i],ans=st.a[st.i];
+  $('qTopic').textContent=q.topic;
+  $('qText').textContent=q.t;
+  $('opts').innerHTML=q.o.map((t,k)=>'<li><button type="button" class="opt" id="opt'+k+'" data-k="'+k+'"><b>'+L[k]+'</b><span>'+esc(t)+'</span></button></li>').join('');
+  if(ans!==undefined)reveal(ans);else{$('fb').classList.add('hidden');$('next').classList.add('hidden')}
+}
+
+function reveal(k){
+  const q=Q[st.i],right=k===q.c;
+  document.querySelectorAll('.opt').forEach(b=>{
+    const j=+b.dataset.k;b.disabled=true;
+    if(j===q.c)b.classList.add('ok');else if(j===k)b.classList.add('bad');else b.classList.add('dim');
+  });
+  const fb=$('fb');fb.className='fb '+(right?'ok':'bad');
+  $('fbHead').textContent=right?'✓ Pareizi!':'✗ Nepareizi';
+  $('fbText').textContent=(right?'':'Pareizā atbilde: '+L[q.c]+'. ')+q.e;
+  $('fbSrc').innerHTML='Avots: '+q.s.map(([n,u])=>u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+'</a>':esc(n)).join('; ');
+  const nx=$('next');nx.classList.remove('hidden');
+  nx.textContent=st.i===N-1?'Skatīt rezultātu':'Nākamais jautājums';
+}
+
+function pick(k){
+  if(st.a[st.i]!==undefined)return;
+  st.a[st.i]=k;reveal(k);prog();
+  $('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+
+function result(){
+  $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
+  const s=score();
+  $('rScore').textContent=s+'/'+N;
+  $('rMsg').textContent=s>=9?'Izcili! Tu esi gatavs izlasīt savu pirmo iepirkuma nolikumu.':s>=6?'Labs pamats. Pārskati jautājumus ar sarkano atzīmi un pamēģini vēlreiz.':'Labs sākums. Izlasi skaidrojumus un mēģini vēlreiz – otrajā reizē būs vieglāk.';
+  $('rList').innerHTML=Q.map((q,k)=>{const ok=st.a[k]===q.c;return '<li class="'+(ok?'ok':'bad')+'"><span class="m">'+(ok?'✓':'✗')+'</span><span>'+(k+1)+'. '+esc(q.topic)+'</span></li>'}).join('');
+  window.scrollTo({top:0});
+}
+
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)pick(+b.dataset.k)});
+$('next').addEventListener('click',()=>{st.i++;show();window.scrollTo({top:0});const f=document.querySelector('.opt,#again');if(f)f.focus({preventScroll:true})});
+$('again').addEventListener('click',()=>{st={i:0,a:[]};show();window.scrollTo({top:0})});
+
+function start(d){if(d&&Array.isArray(d.a)&&typeof d.i==='number')st={i:Math.min(Math.max(d.i,0),N),a:d.a.slice(0,N)};show()}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
