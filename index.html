@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publiskie iepirkumi IT izstrādātājiem</title>
-<meta name="claude:search" content="Interaktīva viktorīna latviešu valodā par to, kā IT uzņēmums var piedalīties Latvijas publiskajos iepirkumos. Desmit jautājumi ar četriem atbilžu variantiem, tūlītēju zaļu vai sarkanu atgriezenisko saiti, īsu skaidrojumu un atsauci uz Publisko iepirkumu likumu. Progresa josla, rezultāts beigās un poga mēģināt vēlreiz; mācību tests jeb quiz.">
+<meta name="claude:search" content="Interaktīva viktorīna latviešu valodā par to, kā IT uzņēmums var piedalīties Latvijas publiskajos iepirkumos. Desmit jautājumi ar četriem atbilžu variantiem, tūlītēju zaļu vai sarkanu atgriezenisko saiti, īsu skaidrojumu un atsauci uz Publisko iepirkumu likumu. Progresa josla, vadība ar tastatūru, rezultāts beigās ar atveramu pārskatu par katru jautājumu, kļūdaino jautājumu atkārtošana un poga mēģināt vēlreiz; mācību tests jeb quiz.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2300463c%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2240%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23e6f5c8%22%3E%C2%A7%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#10201c,#e8f0ec);--mute:light-dark(#4d5e59,#a6b5af);--deep:#00463c;--lime:#e6f5c8;--line:light-dark(#d5ddda,#2a3a35);--card:light-dark(#f4f7f6,#15211d);--ok:light-dark(#1d7a46,#6fd39a);--okbg:light-dark(#e6f5c8,#173525);--bad:light-dark(#c8371f,#ff8a76);--badbg:light-dark(#ffe4de,#3d1d17);--coral:#ff6f59}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#10201c,#e8f0ec);--mute:light-dark(#4d5e59,#a6b5af);--deep:#00463c;--lime:#e6f5c8;--line:light-dark(#d5ddda,#2a3a35);--card:light-dark(#f4f7f6,#15211d);--ok:light-dark(#1d7a46,#6fd39a);--okbg:light-dark(#e6f5c8,#173525);--bad:light-dark(#c8371f,#ff8a76);--badbg:light-dark(#ffe4de,#3d1d17);--coral:#ff6f59;--focus:light-dark(#1747c4,#9cc2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -18,7 +18,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple
 h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrap{max-width:680px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -38,9 +40,9 @@ header p{margin:10px 0 0;color:#cfe3da;max-width:52ch}
   <div class="wrap">
     <h1>Publiskie iepirkumi IT izstrādātājiem</h1>
     <p>10 jautājumi, aptuveni 10–15 minūtes. Uzzini, kā IT uzņēmums var piedalīties valsts un pašvaldību iepirkumos.</p>
-    <div class="prog" aria-live="polite">
+    <div class="prog">
       <div class="prog-row"><span id="pLabel">Jautājums 1 no 10</span><span id="pScore">Pareizi: 0</span></div>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" id="pBar"><i id="pFill"></i></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-label="Viktorīnas progress" id="pBar"><i id="pFill"></i></div>
     </div>
   </div>
 </header>
@@ -60,6 +62,8 @@ main{padding-block:28px 40px}
 .opt.bad{background:var(--badbg);border-color:var(--bad)}
 .opt.bad b{background:var(--bad);border-color:var(--bad);color:#fff}
 .opt.dim{opacity:.6}
+.opt:focus-visible{border-color:var(--focus)}
+.hint{font-size:14px;color:var(--mute);margin:12px 0 0}
 .fb{scroll-margin-top:12px;margin-top:20px;border-radius:14px;padding:18px 18px 16px;border:2px solid}
 .fb.ok{background:var(--okbg);border-color:var(--ok)}
 .fb.bad{background:var(--badbg);border-color:var(--bad)}
@@ -68,7 +72,7 @@ main{padding-block:28px 40px}
 .fb p{margin:0 0 10px}
 .src{font-size:14px;color:var(--mute);margin:0}
 .src a{color:var(--ink);text-underline-offset:2px}
-.next{display:block;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:14px;background:var(--deep);color:#fff;font-weight:600;font-size:17px}
+.next{scroll-margin:12px;display:block;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:14px;background:var(--deep);color:#fff;font-weight:600;font-size:17px}
 :root[data-theme=dark] .next{background:#1f7a63}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .next{background:#1f7a63}}
 .hidden{display:none}
@@ -76,9 +80,11 @@ main{padding-block:28px 40px}
 <main class="wrap">
   <section id="quiz">
     <p class="topic" id="qTopic"></p>
-    <h2 id="qText"></h2>
+    <h2 id="qText" tabindex="-1"></h2>
     <ul class="opts" id="opts"></ul>
-    <div id="fb" class="fb hidden" aria-live="polite">
+    <p class="hint">Taustiņi: 1–4 vai A–D – atbilde, Enter – nākamais</p>
+    <p class="sr" id="sr" role="status" aria-live="polite"></p>
+    <div id="fb" class="fb hidden">
       <h2 id="fbHead"></h2>
       <p id="fbText"></p>
       <p class="src" id="fbSrc"></p>
@@ -92,18 +98,37 @@ main{padding-block:28px 40px}
   :root[data-theme=dark] .res .big{color:#8fd8bd}
   @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .res .big{color:#8fd8bd}}
   .res .msg{font-size:18px;margin:0 auto 22px;max-width:44ch}
-  .rev{list-style:none;padding:0;margin:0 0 8px;text-align:left;display:grid;gap:8px}
-  .rev li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--card);border-left:5px solid var(--line)}
-  .rev li.ok{border-left-color:var(--ok)}.rev li.bad{border-left-color:var(--bad)}
-  .rev .m{flex:none;font-weight:700;width:1.2em}
-  .rev li.ok .m{color:var(--ok)}.rev li.bad .m{color:var(--bad)}
+  .rev{display:grid;gap:8px;margin:0 0 8px;text-align:left}
+  .rev details{border-radius:12px;background:var(--card);border-left:5px solid var(--line)}
+  .rev details.ok{border-left-color:var(--ok)}.rev details.bad{border-left-color:var(--bad)}
+  .rev summary{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;border-radius:12px;cursor:pointer;list-style:none;font-weight:600}
+  .rev summary::-webkit-details-marker{display:none}
+  .rev summary::after{content:"";flex:none;margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .rev details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .rev .m{flex:none;width:1.2em;font-weight:700}
+  .rev .ok .m{color:var(--ok)}.rev .bad .m{color:var(--bad)}
+  .rev .body{padding:0 14px 14px}
+  .rev .qt{font-weight:600;margin:0 0 10px}
+  .rev ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+  .rev li{padding:8px 10px;border-radius:8px;border:2px solid var(--line);font-size:15px;line-height:1.4}
+  .rev li.ok{background:var(--okbg);border-color:var(--ok)}.rev li.bad{background:var(--badbg);border-color:var(--bad)}
+  .rev .tag{display:block;font-size:13px;font-weight:700}
+  .rev li.ok .tag{color:var(--ok)}.rev li.bad .tag{color:var(--bad)}
+  .rev .ex{margin:0 0 8px}
+  .acts{display:grid;gap:10px;margin-top:18px}.acts .next{margin-top:0}
+  .next.alt{background:transparent;color:var(--ink);border:2px solid var(--deep)}
+  :root[data-theme=dark] .next.alt{background:transparent;border-color:#7fbfa9}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .next.alt{background:transparent;border-color:#7fbfa9}}
   </style>
-  <section id="result" class="res hidden" aria-live="polite">
-    <p class="topic">Tavs rezultāts</p>
-    <div class="big" id="rScore"></div>
+  <section id="result" class="res hidden">
+    <p class="topic" id="rTitle">Tavs rezultāts</p>
+    <div class="big" id="rScore" tabindex="-1"></div>
     <p class="msg" id="rMsg"></p>
-    <ul class="rev" id="rList"></ul>
-    <button class="next" id="again" type="button">Mēģināt vēlreiz</button>
+    <div class="rev" id="rList"></div>
+    <div class="acts">
+      <button class="next" id="retry" type="button">Atkārtot kļūdainos</button>
+      <button class="next alt" id="again" type="button">Mēģināt vēlreiz</button>
+    </div>
   </section>
 </main>
 
@@ -184,34 +209,41 @@ const Q=[
  s:[['PIL 68. panta otrā daļa','https://likumi.lv/ta/id/287760#p68'],['70. pants','https://likumi.lv/ta/id/287760#p70'],['9. panta 23. daļa','https://likumi.lv/ta/id/287760#p9']]}
 ];
 
-const N=Q.length,L=['A','B','C','D'];
+const N=Q.length,L=['A','B','C','D'],ALL=Q.map((q,k)=>k);
 const $=id=>document.getElementById(id);
-let st={i:0,a:[]};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fresh=(order,retry)=>({order,i:0,a:[],retry:!!retry});
+let st=fresh(ALL);
+const total=()=>st.order.length;
+const cur=()=>Q[st.order[st.i]];
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function score(){return st.a.reduce((n,v,k)=>n+(v===Q[k].c?1:0),0)}
+function score(){return st.a.reduce((n,v,k)=>n+(v===Q[st.order[k]].c?1:0),0)}
+function srcHTML(q){return 'Avots: '+q.s.map(([n,u])=>u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+'</a>':esc(n)).join('; ')}
 
 function prog(){
-  const done=st.a.length,fin=st.i>=N;
-  $('pLabel').textContent=fin?'Viktorīna pabeigta':'Jautājums '+(st.i+1)+' no '+N;
+  const n=total(),done=st.a.length,fin=st.i>=n;
+  $('pLabel').textContent=fin?(st.retry?'Atkārtojums pabeigts':'Viktorīna pabeigta'):(st.retry?'Atkārtojums: jautājums ':'Jautājums ')+(st.i+1)+' no '+n;
   $('pScore').textContent='Pareizi: '+score();
-  $('pFill').style.width=(done/N*100)+'%';
+  $('pFill').style.width=(done/n*100)+'%';
+  $('pBar').setAttribute('aria-valuemax',n);
   $('pBar').setAttribute('aria-valuenow',done);
 }
 
 function show(){
   prog();
-  if(st.i>=N){return result()}
+  if(st.i>=total())return result();
   $('quiz').classList.remove('hidden');$('result').classList.add('hidden');
-  const q=Q[st.i],ans=st.a[st.i];
+  const q=cur(),ans=st.a[st.i];
   $('qTopic').textContent=q.topic;
   $('qText').textContent=q.t;
   $('opts').innerHTML=q.o.map((t,k)=>'<li><button type="button" class="opt" id="opt'+k+'" data-k="'+k+'"><b>'+L[k]+'</b><span>'+esc(t)+'</span></button></li>').join('');
+  $('sr').textContent='';
   if(ans!==undefined)reveal(ans);else{$('fb').classList.add('hidden');$('next').classList.add('hidden')}
 }
 
 function reveal(k){
-  const q=Q[st.i],right=k===q.c;
+  const q=cur(),right=k===q.c;
   document.querySelectorAll('.opt').forEach(b=>{
     const j=+b.dataset.k;b.disabled=true;
     if(j===q.c)b.classList.add('ok');else if(j===k)b.classList.add('bad');else b.classList.add('dim');
@@ -219,33 +251,80 @@ function reveal(k){
   const fb=$('fb');fb.className='fb '+(right?'ok':'bad');
   $('fbHead').textContent=right?'✓ Pareizi!':'✗ Nepareizi';
   $('fbText').textContent=(right?'':'Pareizā atbilde: '+L[q.c]+'. ')+q.e;
-  $('fbSrc').innerHTML='Avots: '+q.s.map(([n,u])=>u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+'</a>':esc(n)).join('; ');
+  $('fbSrc').innerHTML=srcHTML(q);
   const nx=$('next');nx.classList.remove('hidden');
-  nx.textContent=st.i===N-1?'Skatīt rezultātu':'Nākamais jautājums';
+  nx.textContent=st.i===total()-1?'Skatīt rezultātu':'Nākamais jautājums';
 }
 
 function pick(k){
-  if(st.a[st.i]!==undefined)return;
+  if(st.i>=total()||st.a[st.i]!==undefined)return;
+  const q=cur();
   st.a[st.i]=k;reveal(k);prog();
-  requestAnimationFrame(()=>{const nx=$('next').getBoundingClientRect();if(nx.bottom>innerHeight-8||$('fb').getBoundingClientRect().top<0)$('fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+  $('sr').textContent=k===q.c?'Pareizi!':'Nepareizi. Pareizā atbilde: '+L[q.c]+'.';
+  const nx=$('next');
+  nx.focus({preventScroll:true});
+  nx.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});
+}
+
+function next(){
+  if(st.a[st.i]===undefined)return;
+  st.i++;show();window.scrollTo({top:0});
+  if(st.i<total())$('qText').focus({preventScroll:true});
+}
+
+function begin(order,retry){
+  st=fresh(order,retry);show();window.scrollTo({top:0});$('qText').focus({preventScroll:true});
+}
+
+function review(qi,a){
+  const q=Q[qi],ok=a===q.c;
+  const opts=q.o.map((t,j)=>{
+    const tag=j===a&&j===q.c?'Tava atbilde – pareizā':j===a?'Tava atbilde – nepareiza':j===q.c?'Pareizā atbilde':'';
+    return '<li'+(j===q.c?' class="ok"':j===a?' class="bad"':'')+'>'+(tag?'<span class="tag">'+tag+'</span>':'')+L[j]+'. '+esc(t)+'</li>';
+  }).join('');
+  return '<details class="'+(ok?'ok':'bad')+'"'+(ok?'':' open')+'><summary><span class="m" aria-hidden="true">'+(ok?'✓':'✗')+'</span><span>'+(qi+1)+'. '+esc(q.topic)+'<span class="sr">'+(ok?' – pareizi':' – nepareizi')+'</span></span></summary>'
+    +'<div class="body"><p class="qt">'+esc(q.t)+'</p><ul>'+opts+'</ul><p class="ex">'+esc(q.e)+'</p><p class="src">'+srcHTML(q)+'</p></div></details>';
 }
 
 function result(){
   $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
-  const s=score();
-  $('rScore').textContent=s+'/'+N;
-  $('rMsg').textContent=s>=9?'Izcili! Tu esi gatavs izlasīt savu pirmo iepirkuma nolikumu.':s>=6?'Labs pamats. Pārskati jautājumus ar sarkano atzīmi un pamēģini vēlreiz.':'Labs sākums. Izlasi skaidrojumus un mēģini vēlreiz – otrajā reizē būs vieglāk.';
-  $('rList').innerHTML=Q.map((q,k)=>{const ok=st.a[k]===q.c;return '<li class="'+(ok?'ok':'bad')+'"><span class="m">'+(ok?'✓':'✗')+'</span><span>'+(k+1)+'. '+esc(q.topic)+'</span></li>'}).join('');
+  const n=total(),s=score(),wrong=n-s;
+  $('rTitle').textContent=st.retry?'Kļūdaino jautājumu atkārtojums':'Tavs rezultāts';
+  $('rScore').textContent=s+'/'+n;
+  let msg;
+  if(!wrong)msg=st.retry?'Lieliski! Tagad visas atbildes ir pareizas.':'Izcili! Visas atbildes pareizas – tu esi gatavs izlasīt savu pirmo iepirkuma nolikumu.';
+  else{
+    const lead=st.retry?'':s>=Math.ceil(n*.9)?'Izcili! ':s>=Math.ceil(n*.6)?'Labs pamats. ':'Labs sākums. ';
+    msg=lead+(wrong===1?'Kļūdainais jautājums zemāk jau ir atvērts – tajā redzama tava atbilde, pareizā atbilde un skaidrojums. Izlasi to un spied „Atkārtot kļūdainos”.'
+      :'Kļūdainie jautājumi zemāk jau ir atvērti – tajos redzama tava atbilde, pareizā atbilde un skaidrojums. Izlasi tos un spied „Atkārtot kļūdainos”.');
+  }
+  $('rMsg').textContent=msg;
+  $('rList').innerHTML=st.order.map((qi,k)=>review(qi,st.a[k])).join('');
+  $('retry').classList.toggle('hidden',!wrong);
   window.scrollTo({top:0});
+  $('rScore').focus({preventScroll:true});
 }
 
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)pick(+b.dataset.k)});
-$('next').addEventListener('click',()=>{st.i++;show();window.scrollTo({top:0});const f=document.querySelector('.opt,#again');if(f)f.focus({preventScroll:true})});
-$('again').addEventListener('click',()=>{st={i:0,a:[]};show();window.scrollTo({top:0})});
+$('next').addEventListener('click',next);
+$('retry').addEventListener('click',()=>begin(st.order.filter((qi,k)=>st.a[k]!==Q[qi].c),true));
+$('again').addEventListener('click',()=>begin(ALL,false));
 
-function start(d){if(d&&Array.isArray(d.a)&&typeof d.i==='number')st={i:Math.min(Math.max(d.i,0),N),a:d.a.slice(0,N)};show()}
-window.claude?.hot?.snapshot?.(()=>st);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||$('quiz').classList.contains('hidden')||st.i>=total())return;
+  const k=e.key;
+  if(k.length===1){
+    let idx='1234'.indexOf(k);if(idx<0)idx='abcd'.indexOf(k.toLowerCase());
+    if(idx>=0&&st.a[st.i]===undefined){e.preventDefault();pick(idx)}
+    return;
+  }
+  if(k==='Enter'&&st.a[st.i]!==undefined){
+    if(e.target.closest&&e.target.closest('button,a,summary'))return;
+    e.preventDefault();next();
+  }
+});
+
+show();
 }
 </script>
 </body>
