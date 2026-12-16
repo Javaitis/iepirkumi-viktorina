@@ -28,21 +28,29 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 <body>
 
 <style>
-header{background:var(--deep);color:#fff;padding-block:clamp(24px,5vw,44px) 22px}
-header h1{font-size:clamp(28px,6vw,42px);font-weight:700;letter-spacing:-.01em}
+header{background:var(--deep);color:#fff;padding-block:clamp(24px,5vw,44px) 22px;transition:padding .2s ease}
+header h1{font-size:clamp(28px,6vw,42px);font-weight:700;letter-spacing:-.01em;transition:font-size .2s ease}
+header.compact{padding-block:14px 16px}
+header.compact h1{font-size:17px;line-height:1.2}
+header.compact .intro{display:none}
+header.compact .prog{margin-top:10px}
 header p{margin:10px 0 0;color:#cfe3da;max-width:52ch}
 .prog{margin-top:22px}
 .prog-row{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;color:var(--lime)}
-.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .3s ease}
+.bar{display:flex;gap:4px;margin-top:10px}
+.seg{flex:1 1 0;height:20px;border-radius:5px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;line-height:1;transition:background-color .2s ease,box-shadow .2s ease}
+.seg.ok{background:var(--lime);color:#00463c}
+.seg.bad{background:var(--coral);color:#2b0a04}
+.seg.cur{box-shadow:0 0 0 2px #f4fff0}
+.seg.cur:not(.ok):not(.bad){background:rgba(255,255,255,.34)}
 </style>
-<header>
+<header id="hdr">
   <div class="wrap">
     <h1>Publiskie iepirkumi IT izstrādātājiem</h1>
-    <p>10 jautājumi, aptuveni 5–10 minūtes. Uzzini, kā IT uzņēmums var piedalīties valsts un pašvaldību iepirkumos.</p>
+    <p class="intro">10 jautājumi, aptuveni 5–10 minūtes. Uzzini, kā IT uzņēmums var piedalīties valsts un pašvaldību iepirkumos.</p>
     <div class="prog">
       <div class="prog-row"><span id="pLabel">Jautājums 1 no 10</span><span id="pScore">Pareizi: 0</span></div>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-label="Viktorīnas progress" id="pBar"><i id="pFill"></i></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="Viktorīnas progress" id="pBar"></div>
     </div>
   </div>
 </header>
@@ -155,19 +163,19 @@ const Q=[
  s:[['PIL 1. panta 19. punkts (pasūtītājs) un 22. punkts (piegādātājs)','https://likumi.lv/ta/id/287760#p1']]},
 {topic:'Elektronisko iepirkumu sistēma (EIS)',
  t:'Kur IT uzņēmums Latvijā parasti atrod iepirkuma dokumentus un iesniedz piedāvājumu?',
- o:['Uzņēmumu reģistra tīmekļvietnē','Sūta pa e-pastu pasūtītāja grāmatvedībai','Elektronisko iepirkumu sistēmā eis.gov.lv, e-konkursu sadaļā','Tikai Eiropas Savienības portālā TED'],
+ o:['Uzņēmumu reģistra tīmekļvietnē, publisko iepirkumu sadaļā','Pasūtītāja tīmekļvietnē, bet piedāvājumu sūta uz tā oficiālo e-pastu','Elektronisko iepirkumu sistēmā eis.gov.lv, e-konkursu sadaļā','Eiropas Savienības portālā TED, kur publicē visus Latvijas iepirkumus'],
  c:2,
  e:'EIS ir valsts informācijas sistēma eis.gov.lv, ko pārzina Iepirkumu uzraudzības birojs (IUB). Tās e-konkursu sadaļā pasūtītāji publicē dokumentus, bet piegādātāji uzdod jautājumus un iesniedz piedāvājumus, tāpēc uzņēmumam vispirms jāreģistrējas EIS. Likums nosaka, ka piedāvājumus iesniedz elektroniski, izņemot retus gadījumus.',
  s:[['PIL 39. pants','https://likumi.lv/ta/id/287760#p39'],['MK noteikumi Nr. 816 „Publisko elektronisko iepirkumu noteikumi”','https://likumi.lv/ta/id/338352']]},
 {topic:'CPV kodi IT jomā',
  t:'Ministrija pasūta individuāli izstrādātu programmatūru, nevis gatavu produktu. Kurš CPV kods (ES kopīgā iepirkumu klasifikācija) tam visticamāk atbilst?',
- o:['72200000 – programmatūras izstrādes un konsultāciju pakalpojumi','30200000 – datoru iekārtas un piederumi','45000000 – celtniecības darbi','71320000 – inženiertehniskās projektēšanas pakalpojumi'],
+ o:['72200000 – programmatūras izstrādes un konsultāciju pakalpojumi','30200000 – datoru iekārtas un piederumi','48000000 – programmatūras pakotnes un informācijas sistēmas','71320000 – inženiertehniskās projektēšanas pakalpojumi'],
  c:0,
- e:'CPV ir ES vienota kodu sistēma, ar ko apraksta, ko pasūtītājs pērk. Pēc koda var ātri atlasīt sev piemērotus iepirkumus, piemēram, ES portālā TED. IT jomā biežāk sastopami 72000000 (IT pakalpojumi, programmatūras izstrāde, atbalsts), tā apakšgrupa 72200000 un 48000000 (programmatūras pakotnes un informācijas sistēmas).',
+ e:'CPV ir ES vienota kodu sistēma, ar ko apraksta, ko pasūtītājs pērk. Pēc koda var ātri atlasīt sev piemērotus iepirkumus, piemēram, ES portālā TED. IT jomā biežāk sastopami 72000000 (IT pakalpojumi, programmatūras izstrāde, atbalsts), tā apakšgrupa 72200000 un 48000000 (programmatūras pakotnes un informācijas sistēmas). Kods 48000000 vairāk atbilst gatavai programmatūrai, bet šeit pasūta izstrādes pakalpojumu.',
  s:[['PIL 1. panta 10. punkts (iepirkuma nomenklatūra jeb CPV)','https://likumi.lv/ta/id/287760#p1'],['TED palīdzība: meklēšana pēc CPV','https://ted.europa.eu/en/help/search-browse']]},
 {topic:'Iepirkumu procedūru veidi',
  t:'Kas raksturo atklātu konkursu?',
- o:['Pasūtītājs pats izvēlas trīs uzņēmumus un uzaicina tikai tos','Piedāvājumu drīkst iesniegt tikai iepriekš atlasīti kandidāti','Līgumu noslēdz bez jebkādas publikācijas','Piedāvājumu drīkst iesniegt jebkurš ieinteresētais piegādātājs'],
+ o:['Pasūtītājs pats izvēlas trīs uzņēmumus un uzaicina tikai tos','Piedāvājumu drīkst iesniegt tikai iepriekš atlasīti kandidāti','Līgumu noslēdz pēc sarunām ar vienu uzņēmumu, paziņojumu nepublicējot','Piedāvājumu drīkst iesniegt jebkurš ieinteresētais piegādātājs'],
  c:3,
  e:'Atklātā konkursā piedāvājumu var iesniegt ikviens ieinteresētais piegādātājs. Likumā ir arī slēgts konkurss (vispirms atlasa kandidātus), konkursa procedūra ar sarunām, konkursa dialogs, inovācijas partnerība un sarunu procedūra. Mazākiem līgumiem pasūtītājs rīko vienkāršāku iepirkumu, ko ikdienā sauc par „mazo iepirkumu”.',
  s:[['PIL 1. panta 3. punkts','https://likumi.lv/ta/id/287760#p1'],['8. pants','https://likumi.lv/ta/id/287760#p8'],['9. pants','https://likumi.lv/ta/id/287760#p9']]},
@@ -179,31 +187,31 @@ const Q=[
  s:[['PIL 8. pants','https://likumi.lv/ta/id/287760#p8'],['9. pants','https://likumi.lv/ta/id/287760#p9'],['MK noteikumi Nr. 105 „Noteikumi par publisko iepirkumu līgumcenu robežvērtībām”','https://likumi.lv/ta/id/289083']]},
 {topic:'Jautājumi pasūtītājam',
  t:'Atklātā konkursa nolikumā kāda prasība nav skaidra. Ko darīt?',
- o:['Laikus uzdot jautājumu pasūtītājam EIS – atbildi sniedz 5 darbdienu laikā, bet ne vēlāk kā 6 dienas pirms piedāvājumu termiņa beigām','Piezvanīt iepirkuma komisijas loceklim un vienoties mutiski','Pagaidīt līdz piedāvājumu atvēršanai un tad pajautāt','Rakstīt IUB, jo nolikumus skaidro tikai birojs'],
+ o:['Laikus uzdot jautājumu pasūtītājam EIS – atbildi sniedz 5 darbdienu laikā, bet ne vēlāk kā 6 dienas pirms piedāvājumu termiņa beigām','Piezvanīt iepirkuma komisijas loceklim un vienoties par prasības skaidrojumu mutiski – ja uzvarēsiet, vienošanos ierakstīs līgumā','Pagaidīt līdz piedāvājumu atvēršanai un tad lūgt skaidrojumu – pasūtītājs to sniedz 5 darbdienu laikā un ļauj papildināt piedāvājumu','Rakstīt Iepirkumu uzraudzības birojam – nolikuma prasības skaidro tikai birojs, un atbildi tas sniedz 6 dienas pirms termiņa beigām'],
  c:0,
  e:'Piegādātājs var rakstiski pieprasīt papildu informāciju par iepirkuma dokumentiem. Ja jautājums uzdots laikus, pasūtītājs atbild piecu darbdienu laikā, bet ne vēlāk kā sešas dienas pirms piedāvājumu termiņa beigām, un jautājumu ar atbildi publicē EIS, lai tie ir pieejami visiem. Mazajā iepirkumā termiņi ir īsāki: trīs darbdienas, bet ne vēlāk kā četras dienas pirms termiņa beigām.',
  s:[['PIL 36. panta otrā daļa','https://likumi.lv/ta/id/287760#p36'],['9. panta sestā daļa','https://likumi.lv/ta/id/287760#p9'],['IUB vadlīnijas atklāta konkursa nolikuma sagatavošanai','https://www.iub.gov.lv/lv/media/3251/download']]},
 {topic:'Kvalifikācijas prasības un ESPD',
  t:'Ko pretendents apliecina ar Eiropas vienoto iepirkuma procedūras dokumentu (ESPD)?',
- o:['Ka uzņēmums jau ir uzvarējis iepirkumā','Ka uzņēmumam ir ES licence darbam IT nozarē','Paša apliecinājumu standarta formā, ka tas atbilst kvalifikācijas prasībām un to neskar izslēgšanas iemesli','Tā ir tehniskā specifikācija, ko sagatavo pasūtītājs'],
+ o:['Ka uzņēmums ir iekļauts ES piegādātāju reģistrā un drīkst piedalīties iepirkumos visās dalībvalstīs bez pārbaudēm','Ka uzņēmumam ir Eiropas Savienības licence IT pakalpojumu sniegšanai un tā speciālistu sertifikāti ir derīgi','Paša apliecinājumu standarta formā, ka tas atbilst kvalifikācijas prasībām un to neskar izslēgšanas iemesli','Ka piedāvātais risinājums atbilst tehniskajai specifikācijai un tā cena nemainīsies visā līguma izpildes laikā'],
  c:2,
  e:'Kvalifikācijas prasības ir minimālie nosacījumi pretendentam, piemēram, pieredze līdzīgos projektos, apgrozījums vai speciālistu sertifikāti. ESPD ir standartizēta pašdeklarācija, ko pasūtītājs pieņem kā sākotnējo pierādījumu, ka pretendents atbilst prasībām. Pašus apliecinošos dokumentus (izziņas, atsauksmes) parasti prasa tikai no pretendenta, kuram plānots piešķirt līgumu, – tos pārbauda pirms lēmuma pieņemšanas.',
  s:[['PIL 44.','https://likumi.lv/ta/id/287760#p44'],['45.','https://likumi.lv/ta/id/287760#p45'],['46. pants (kvalifikācija)','https://likumi.lv/ta/id/287760#p46'],['49. pants (ESPD)','https://likumi.lv/ta/id/287760#p49'],['Eiropas Komisija: ESPD un eCertis','https://single-market-economy.ec.europa.eu/single-market/public-procurement/digital-procurement/european-single-procurement-document-and-ecertis_en']]},
 {topic:'Piedāvājuma izvēles kritērijs',
  t:'Pēc kāda principa pasūtītājs izvēlas uzvarētāju?',
- o:['Vienmēr uzvar lētākais piedāvājums','Uzvarētāju nosaka izlozē','Uzvar uzņēmums ar ilgāko darbības vēsturi','Uzvar saimnieciski visizdevīgākais piedāvājums – pēc nolikumā noteiktajiem kritērijiem'],
+ o:['Vienmēr uzvar piedāvājums ar zemāko cenu – citus kritērijus izmantot nav atļauts','Uzvar piedāvājums, par kuru nobalso lielākā daļa komisijas locekļu pēc sava vērtējuma','Uzvar uzņēmums ar lielāko pieredzi un apgrozījumu – cenai ir tikai informatīva nozīme','Uzvar saimnieciski visizdevīgākais piedāvājums – pēc nolikumā noteiktajiem kritērijiem'],
  c:3,
  e:'Līgumu piešķir saimnieciski visizdevīgākajam piedāvājumam. To nosaka pēc cenas, pēc izmaksām (piemēram, visa aprites cikla izmaksām) vai pēc cenas vai izmaksām kopā ar kvalitātes kritērijiem – IT projektos tā var būt risinājuma kvalitāte vai komandas pieredze, ja tā ietekmē izpildi. Kritērijus un punktu sadalījumu izlasiet nolikumā vēl pirms piedāvājuma rakstīšanas.',
  s:[['PIL 51. pants','https://likumi.lv/ta/id/287760#p51']]},
 {topic:'Izslēgšanas iemesli',
  t:'Uzņēmumam ir nesamaksāts nodokļu parāds. Ko tas nozīmē iepirkumā?',
- o:['Neko – nodokļi ar iepirkumiem nav saistīti','Tas ir izslēgšanas iemesls: ja parādu nenokārto, pretendentu izslēdz no dalības','Parādu automātiski atskaita no līgumcenas','Tas tikai samazina vērtēšanā iegūtos punktus'],
+ o:['Neko – nodokļu parādus pasūtītājs pārbauda tikai pēc līguma izpildes beigām','Tas ir izslēgšanas iemesls: ja parādu nenokārto, pretendentu izslēdz no dalības','Parādu atskaita no līgumcenas: pasūtītājs to samaksā VID, un dalība turpinās','Tas samazina vērtēšanā iegūto punktu skaitu, bet dalību iepirkumā neietekmē'],
  c:1,
  e:'Nodokļu parādi ir viens no izslēgšanas iemesliem – līdzās, piemēram, sodāmībai par noteiktiem noziegumiem un konkurences pārkāpumiem. Pasūtītājs to pārbauda valsts datubāzēs ar EIS e-izziņu palīdzību. No 2027. gada 1. janvāra stājas spēkā jauna 42. un 43. panta redakcija: pasūtītājs dod vismaz piecas darbdienas, lai pretendents nokārto saistības un iesniedz pierādījumus, un pretendentu neizslēdz, ja tam ir VID „A” klases nodokļu maksātāju reitings.',
  s:[['PIL 42. pants','https://likumi.lv/ta/id/287760#p42'],['43. pants (redakcija no 01.01.2027.)','https://likumi.lv/ta/id/287760#p43']]},
 {topic:'Sūdzība IUB',
  t:'Jūs uzskatāt, ka lēmums par uzvarētāju iepirkumā virs 42 000 EUR ir nelikumīgs. Cik ilgā laikā var iesniegt sūdzību IUB, ja paziņojumu saņēmāt elektroniski?',
- o:['3 mēnešu laikā','Jebkurā brīdī līdz līguma beigām','10 dienu laikā pēc paziņojuma nosūtīšanas','24 stundu laikā'],
+ o:['30 dienu laikā pēc paziņojuma saņemšanas','Jebkurā brīdī līdz līguma izpildes beigām','10 dienu laikā pēc paziņojuma nosūtīšanas','15 dienu laikā pēc paziņojuma nosūtīšanas'],
  c:2,
  e:'Sūdzību IUB var iesniegt tas, kurš ir vai bija ieinteresēts iegūt līgumu un uzskata, ka viņa tiesības ir aizskartas. Termiņš ir 10 dienas pēc paziņojuma nosūtīšanas elektroniski (15 dienas, ja pa pastu), un sūdzībai par rezultātu parasti jāiemaksā depozīts. Mazajos iepirkumos lēmumu pārsūdz administratīvajā tiesā, nevis IUB.',
  s:[['PIL 68. panta otrā daļa','https://likumi.lv/ta/id/287760#p68'],['70. pants','https://likumi.lv/ta/id/287760#p70'],['9. panta 23. daļa','https://likumi.lv/ta/id/287760#p9']]}
@@ -225,9 +233,15 @@ function prog(){
   const n=total(),done=st.a.length,fin=st.i>=n;
   $('pLabel').textContent=fin?(st.retry?'Atkārtojums pabeigts':'Viktorīna pabeigta'):(st.retry?'Atkārtojums: jautājums ':'Jautājums ')+(st.i+1)+' no '+n;
   $('pScore').textContent='Pareizi: '+score();
-  $('pFill').style.width=(done/n*100)+'%';
-  $('pBar').setAttribute('aria-valuemax',n);
-  $('pBar').setAttribute('aria-valuenow',done);
+  const bar=$('pBar');
+  bar.innerHTML=st.order.map((qi,k)=>{
+    const a=st.a[k],cls=a===undefined?'':a===Q[qi].c?' ok':' bad';
+    return '<i class="seg'+cls+(k===st.i&&!fin?' cur':'')+'" aria-hidden="true">'+(cls===' ok'?'✓':cls===' bad'?'✗':'')+'</i>';
+  }).join('');
+  bar.setAttribute('aria-valuemax',n);
+  bar.setAttribute('aria-valuenow',done);
+  bar.setAttribute('aria-valuetext','Atbildēti '+done+' no '+n+', pareizi '+score());
+  $('hdr').classList.toggle('compact',st.i>0);
 }
 
 function show(){
